@@ -1,0 +1,14 @@
+services:
+  mongodb:
+    image: mongo:8
+    container_name: kindred-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: kindred
+    volumes:
+      - kindred_mongo_data:/data/db
+
+volumes:
+  kindred_mongo_data:
