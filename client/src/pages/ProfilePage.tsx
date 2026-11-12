@@ -111,7 +111,7 @@ export function ProfilePage() {
         <div>
           <h1 className="page-title">Your profile</h1>
           <p className="page-lead">
-            Tune your three written prompts with the WLAH human check, or add fresh photos.
+            Tune your three written prompts for natural tone, or add fresh photos.
           </p>
         </div>
         <span className="intent-tag">@{user.handle}</span>
@@ -262,7 +262,7 @@ export function ProfilePage() {
                     onClick={() => void handleRunWlahCoach(prompt)}
                   >
                     <Sparkles size={14} />
-                    {coachingId === prompt.id ? 'Checking...' : 'WLAH human check'}
+                    {coachingId === prompt.id ? 'Checking...' : 'Check natural tone'}
                   </button>
                 </div>
 

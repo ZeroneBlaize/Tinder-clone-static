@@ -104,7 +104,7 @@ export function AuthPage() {
               />
             </div>
             <div className="motion-caption-bar">
-              <span>12s OpenMotion reel: pick one prompt, send one real note</span>
+              <span>Pick one prompt, send one real note.</span>
               <button type="button" className="btn btn-ghost" onClick={handleReplay}>
                 <RotateCcw size={14} />
                 Replay
