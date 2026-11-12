@@ -496,6 +496,232 @@ video {
   font-size: 0.96rem;
 }
 
+.discover-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.view-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.view-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.view-mode-btn.is-active {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: 0 2px 6px rgba(23, 20, 18, 0.08);
+}
+
+/* Swipe Deck */
+.swipe-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.swipe-stack {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 540px;
+}
+
+.swipe-card {
+  width: 100%;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.swipe-card.is-underneath {
+  position: absolute;
+  inset: 0;
+  transform: translateY(10px) scale(0.96);
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.swipe-card.is-top {
+  position: relative;
+  z-index: 2;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swipe-card.is-top.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.swipe-photo-wrap {
+  position: relative;
+}
+
+.swipe-card-photo {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.swipe-intent-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background-color: rgba(23, 20, 18, 0.78);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.swipe-card-body {
+  padding: 18px 20px 20px;
+}
+
+.swipe-card-head {
+  margin-bottom: 12px;
+}
+
+.swipe-prompt-preview {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border);
+}
+
+.swipe-prompt-answer {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.swipe-stamp {
+  position: absolute;
+  top: 22px;
+  z-index: 5;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 3px solid;
+  background-color: rgba(255, 255, 255, 0.92);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.swipe-stamp.is-like {
+  left: 18px;
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: rotate(-10deg);
+}
+
+.swipe-stamp.is-pass {
+  right: 18px;
+  color: var(--danger);
+  border-color: var(--danger);
+  transform: rotate(10deg);
+}
+
+.swipe-stamp.is-rose {
+  left: 50%;
+  top: 260px;
+  color: var(--rose-gold);
+  border-color: var(--rose-gold);
+  transform: translateX(-50%);
+}
+
+.swipe-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.swipe-action-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.swipe-action-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.swipe-action-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.swipe-action-btn.is-pass {
+  color: var(--danger);
+  border-color: rgba(179, 56, 56, 0.35);
+}
+
+.swipe-action-btn.is-reset {
+  width: 42px;
+  height: 42px;
+  color: var(--text-muted);
+}
+
+.swipe-action-btn.is-rose {
+  width: 48px;
+  height: 48px;
+  color: var(--rose-gold);
+  background-color: #fbf1ec;
+  border-color: rgba(178, 82, 41, 0.35);
+}
+
+.swipe-action-btn.is-like {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.swipe-hint {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 /* Modular Hinge Profile Stream */
 .discover-layout {
   display: grid;

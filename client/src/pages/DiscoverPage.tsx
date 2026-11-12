@@ -1,6 +1,7 @@
-import { Briefcase, Flame, GraduationCap, Heart, MapPin, Ruler, SkipForward } from 'lucide-react';
+import { Briefcase, Flame, GraduationCap, Heart, Layers, MapPin, Rows3, Ruler, SkipForward } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { MatchNoteModal, type TargetInteractionContext } from '../components/MatchNoteModal';
+import { SwipeDeck } from '../components/SwipeDeck';
 import { useAuth } from '../context/AuthContext';
 import { apiClient } from '../lib/apiClient';
 import { safeMediaUrl } from '../lib/sanitize';
@@ -16,6 +17,7 @@ export function DiscoverPage({ onCountsChanged, onGoToMatches }: DiscoverPagePro
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [ignoreDealbreakers, setIgnoreDealbreakers] = useState(false);
+  const [viewMode, setViewMode] = useState<'story' | 'swipe'>('story');
   const [modalTarget, setModalTarget] = useState<TargetInteractionContext | null>(null);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
@@ -112,14 +114,38 @@ export function DiscoverPage({ onCountsChanged, onGoToMatches }: DiscoverPagePro
         <div>
           <h1 className="page-title">Discover</h1>
           <p className="page-lead">
-            Read through each photo and prompt, then reply to the exact line that caught your eye.
+            Read through each photo and prompt, or switch to Swipe deck for quick decisions.
           </p>
         </div>
-        {profiles.length > 0 ? (
-          <span className="intent-tag">
-            {profiles.length} {profiles.length === 1 ? 'profile' : 'profiles'} in your queue
-          </span>
-        ) : null}
+        <div className="discover-header-tools">
+          <div className="view-mode-toggle" role="tablist" aria-label="Discover layout">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'story'}
+              className={`view-mode-btn ${viewMode === 'story' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('story')}
+            >
+              <Rows3 size={15} />
+              Story view
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'swipe'}
+              className={`view-mode-btn ${viewMode === 'swipe' ? 'is-active' : ''}`}
+              onClick={() => setViewMode('swipe')}
+            >
+              <Layers size={15} />
+              Swipe deck
+            </button>
+          </div>
+          {profiles.length > 0 ? (
+            <span className="intent-tag">
+              {profiles.length} {profiles.length === 1 ? 'profile' : 'profiles'} in your queue
+            </span>
+          ) : null}
+        </div>
       </div>
 
       {notice ? <div className="banner-success">{notice}</div> : null}
@@ -145,6 +171,25 @@ export function DiscoverPage({ onCountsChanged, onGoToMatches }: DiscoverPagePro
                 {ignoreDealbreakers ? 'Re-enable my dealbreakers' : 'Show everyone regardless of filters'}
               </button>
             </div>
+          ) : viewMode === 'swipe' ? (
+            <SwipeDeck
+              profiles={profiles}
+              rosesRemaining={user?.rosesRemaining ?? 0}
+              modalOpen={Boolean(modalTarget)}
+              onPass={handlePass}
+              onOpenNote={(profile, kind) => {
+                const targetPrompt = profile.prompts[0];
+                const targetPhoto = profile.photos[0];
+                setModalTarget({
+                  targetUser: profile,
+                  targetItemId: targetPrompt?.id ?? targetPhoto?.id ?? 'profile',
+                  targetQuestion: targetPrompt?.question ?? 'Photo caption',
+                  targetSnippet:
+                    targetPrompt?.answer ?? targetPhoto?.caption ?? `${profile.displayName}'s profile`,
+                  defaultKind: kind,
+                });
+              }}
+            />
           ) : (
             <article className="profile-stream" aria-label={`${activeProfile.displayName} profile`}>
               <div className="profile-banner">

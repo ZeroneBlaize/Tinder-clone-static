@@ -214,6 +214,210 @@ export async function seedDatabaseIfEmpty(store: StoreRepository): Promise<void>
       ],
       createdAt: now,
     },
+    {
+      id: 'usr-rohan',
+      handle: 'rohan_kulkarni',
+      email: 'rohan@kindred.local',
+      passwordHash,
+      displayName: 'Rohan Kulkarni',
+      age: 28,
+      city: 'Bengaluru',
+      neighborhood: 'Frazer Town',
+      jobTitle: 'Specialty Roaster & Sourdough Baker',
+      education: 'IHM Mumbai',
+      height: '5 ft 9 in',
+      intent: 'Long-term relationship',
+      dealbreakers: {
+        minAge: 24,
+        maxAge: 34,
+        sameCityOnly: true,
+        preferredIntent: 'Any',
+      },
+      rosesRemaining: 2,
+      roseResetAt: nextWeek,
+      standoutEligible: true,
+      photos: [
+        {
+          id: 'ph-rohan-1',
+          url: '/media/profiles/rohan-roastery.jpg',
+          caption: 'Testing Chikmagalur honey-process pour-overs before the Friday tasting',
+        },
+      ],
+      prompts: [
+        {
+          id: 'pr-rohan-1',
+          question: 'My simple Sunday ritual',
+          answer:
+            'Pulling loaves out of the deck oven at 6:30 a.m., biking two streets over for hot bun butter jam, and leaving my phone on the counter.',
+        },
+        {
+          id: 'pr-rohan-2',
+          question: 'An opinion I stand by at dinner',
+          answer:
+            'Cold-brew tonic is only allowed after 2 p.m. Morning coffee belongs hot in a pre-warmed ceramic cup.',
+        },
+        {
+          id: 'pr-rohan-3',
+          question: 'Green flags I notice right away',
+          answer:
+            'You bring homemade pickle back from your parents house and actually tell friends how good the sourdough crust came out.',
+        },
+      ],
+      createdAt: now,
+    },
+    {
+      id: 'usr-meera',
+      handle: 'meera_nair',
+      email: 'meera@kindred.local',
+      passwordHash,
+      displayName: 'Meera Nair',
+      age: 29,
+      city: 'Bengaluru',
+      neighborhood: 'Basavanagudi',
+      jobTitle: 'Architectural Historian & Sketchbooker',
+      education: 'CEPT Ahmedabad',
+      height: '5 ft 6 in',
+      intent: 'Intentional dating',
+      dealbreakers: {
+        minAge: 26,
+        maxAge: 36,
+        sameCityOnly: true,
+        preferredIntent: 'Any',
+      },
+      rosesRemaining: 2,
+      roseResetAt: nextWeek,
+      standoutEligible: false,
+      photos: [
+        {
+          id: 'ph-meera-1',
+          url: '/media/profiles/meera-arches.jpg',
+          caption: 'Late afternoon shadows along the veranda arches before closing time',
+        },
+      ],
+      prompts: [
+        {
+          id: 'pr-meera-1',
+          question: 'The small habit I picked up from a friend',
+          answer:
+            'Dating every pencil margin note in old hardcover architecture books so future me remembers which rainy afternoon I read that chapter.',
+        },
+        {
+          id: 'pr-meera-2',
+          question: 'Best spot in my neighborhood after rain',
+          answer:
+            'Bugle Rock steps once the stone cools down, watching kites circle while someone practices flute two lanes away.',
+        },
+        {
+          id: 'pr-meera-3',
+          question: 'Together, we could easily waste an afternoon',
+          answer:
+            'Walking Gandhi Bazaar for second-hand paperbacks, sketching temple colonnades, and splitting hot benne masala dosa at Vidyarthi.',
+        },
+      ],
+      createdAt: now,
+    },
+    {
+      id: 'usr-vikram',
+      handle: 'vikram_sen',
+      email: 'vikram@kindred.local',
+      passwordHash,
+      displayName: 'Vikram Sen',
+      age: 31,
+      city: 'Bengaluru',
+      neighborhood: 'Ulsoor',
+      jobTitle: 'Film Colorist & Street Photographer',
+      education: 'FTII Pune',
+      height: '5 ft 10 in',
+      intent: 'Long-term relationship',
+      dealbreakers: {
+        minAge: 25,
+        maxAge: 34,
+        sameCityOnly: true,
+        preferredIntent: 'Any',
+      },
+      rosesRemaining: 2,
+      roseResetAt: nextWeek,
+      standoutEligible: true,
+      photos: [
+        {
+          id: 'ph-vikram-1',
+          url: '/media/profiles/vikram-evening.jpg',
+          caption: 'Sodium lamps hitting wet tarmac after a ten-minute Ulsoor shower',
+        },
+      ],
+      prompts: [
+        {
+          id: 'pr-vikram-1',
+          question: 'A quiet place I go when the week gets loud',
+          answer:
+            'The back balcony of a single-screen cinema right after matinee credits roll, still holding half a tub of masala popcorn.',
+        },
+        {
+          id: 'pr-vikram-2',
+          question: 'Ask me about the worst meal I ever cooked',
+          answer:
+            'Measured smoked paprika instead of Kashmiri chilli powder while making midnight bhindi. Somehow made three roommates cry happy tears.',
+        },
+        {
+          id: 'pr-vikram-3',
+          question: 'Green flags I notice right away',
+          answer:
+            'You let an awkward pause breathe during a walk instead of filling every second with small talk.',
+        },
+      ],
+      createdAt: now,
+    },
+    {
+      id: 'usr-diya',
+      handle: 'diya_menon',
+      email: 'diya@kindred.local',
+      passwordHash,
+      displayName: 'Diya Menon',
+      age: 27,
+      city: 'Bengaluru',
+      neighborhood: 'Whitefield',
+      jobTitle: 'Botanical Illustrator & Weekend Trekker',
+      education: 'Srishti Bengaluru',
+      height: '5 ft 4 in',
+      intent: 'Intentional dating',
+      dealbreakers: {
+        minAge: 25,
+        maxAge: 35,
+        sameCityOnly: true,
+        preferredIntent: 'Any',
+      },
+      rosesRemaining: 2,
+      roseResetAt: nextWeek,
+      standoutEligible: false,
+      photos: [
+        {
+          id: 'ph-diya-1',
+          url: '/media/profiles/diya-ridges.jpg',
+          caption: 'Ridge line above Kudremukh before the fog rolled back across camp',
+        },
+      ],
+      prompts: [
+        {
+          id: 'pr-diya-1',
+          question: 'Something that takes me two tries every week',
+          answer:
+            'Keeping watercolor washes transparent on field paper when my flask leaks onto the palette mid-sketch.',
+        },
+        {
+          id: 'pr-diya-2',
+          question: 'An opinion I stand by at dinner',
+          answer:
+            'Anyone organizing a group trip who checks elevation gain and tea stops beforehand deserves lifelong front-seat privileges.',
+        },
+        {
+          id: 'pr-diya-3',
+          question: 'Together, we could easily waste an afternoon',
+          answer:
+            'Browsing Lalbagh nursery cuttings, labeling every fern badly, and cooking pepper rasam before dark.',
+        },
+      ],
+      createdAt: now,
+    },
   ];
 
   for (const user of users) {

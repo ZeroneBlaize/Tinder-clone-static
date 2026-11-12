@@ -14,6 +14,7 @@ import {
   View,
 } from 'react-native';
 import { MatchNoteSheet, type NoteTarget } from '../components/MatchNoteSheet';
+import { SwipeDeckCard } from '../components/SwipeDeckCard';
 import { useAuth } from '../context/AuthContext';
 import { mobileApi, resolveMediaUrl } from '../lib/apiClient';
 import { colors, fonts, radii } from '../theme/tokens';
@@ -30,6 +31,7 @@ export function DiscoverScreen({ onMatchCreated }: DiscoverScreenProps) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [ignoreDealbreakers, setIgnoreDealbreakers] = useState(false);
+  const [viewMode, setViewMode] = useState<'story' | 'swipe'>('swipe');
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noteTarget, setNoteTarget] = useState<NoteTarget | null>(null);
@@ -158,12 +160,50 @@ export function DiscoverScreen({ onMatchCreated }: DiscoverScreenProps) {
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Text style={styles.pageTitle}>Today's suggestions</Text>
-          <Text style={styles.pageLead}>Reply directly to a photo or prompt.</Text>
+          <Text style={styles.pageLead}>
+            {viewMode === 'swipe'
+              ? 'Swipe cards left or right, or tap to add a note.'
+              : 'Reply directly to a photo or prompt.'}
+          </Text>
         </View>
         <Pressable style={styles.filterBtn} onPress={() => setShowFilters(true)}>
           <Ionicons name="options-outline" size={16} color={colors.textPrimary} />
           <Text style={styles.filterBtnText}>Preferences</Text>
         </Pressable>
+      </View>
+
+      <View style={styles.modeRow}>
+        <View style={styles.modeSwitch}>
+          <Pressable
+            style={[styles.modeBtn, viewMode === 'swipe' && styles.modeBtnActive]}
+            onPress={() => setViewMode('swipe')}
+          >
+            <Ionicons
+              name="layers-outline"
+              size={14}
+              color={viewMode === 'swipe' ? colors.textPrimary : colors.textSecondary}
+            />
+            <Text style={[styles.modeBtnText, viewMode === 'swipe' && styles.modeBtnTextActive]}>
+              Swipe deck
+            </Text>
+          </Pressable>
+          <Pressable
+            style={[styles.modeBtn, viewMode === 'story' && styles.modeBtnActive]}
+            onPress={() => setViewMode('story')}
+          >
+            <Ionicons
+              name="list-outline"
+              size={14}
+              color={viewMode === 'story' ? colors.textPrimary : colors.textSecondary}
+            />
+            <Text style={[styles.modeBtnText, viewMode === 'story' && styles.modeBtnTextActive]}>
+              Story view
+            </Text>
+          </Pressable>
+        </View>
+        {profiles.length - index > 0 ? (
+          <Text style={styles.queueCount}>{profiles.length - index} in queue</Text>
+        ) : null}
       </View>
 
       {statusMessage ? (
@@ -202,6 +242,26 @@ export function DiscoverScreen({ onMatchCreated }: DiscoverScreenProps) {
             </Pressable>
           </View>
         </View>
+      ) : viewMode === 'swipe' ? (
+        <SwipeDeckCard
+          profiles={profiles.slice(index)}
+          rosesRemaining={user?.rosesRemaining ?? 0}
+          busy={busy}
+          onPass={handlePass}
+          onOpenNote={(profile, kind) => {
+            const leadPrompt = profile.prompts[0];
+            const leadPhoto = profile.photos[0];
+            setNoteTarget({
+              toUserId: profile.id,
+              targetName: profile.displayName,
+              targetItemId: leadPrompt?.id ?? leadPhoto?.id ?? 'profile',
+              targetType: leadPrompt ? 'prompt' : 'photo',
+              targetQuestion: leadPrompt?.question ?? 'Photo caption',
+              targetSnippet: leadPrompt?.answer ?? leadPhoto?.caption ?? '',
+              kind,
+            });
+          }}
+        />
       ) : (
         <View style={styles.profileCard}>
           <View style={styles.profileBanner}>
@@ -444,6 +504,45 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     color: colors.textPrimary,
+  },
+  modeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 14,
+  },
+  modeSwitch: {
+    flexDirection: 'row',
+    backgroundColor: colors.bgMuted,
+    padding: 3,
+    borderRadius: radii.pill,
+    borderWidth: 1,
+    borderColor: colors.border,
+    gap: 4,
+  },
+  modeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: radii.pill,
+  },
+  modeBtnActive: {
+    backgroundColor: colors.bgCard,
+  },
+  modeBtnText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textSecondary,
+  },
+  modeBtnTextActive: {
+    color: colors.textPrimary,
+  },
+  queueCount: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textMuted,
   },
   successBanner: {
     backgroundColor: colors.successBg,

@@ -8,7 +8,7 @@ We analyzed the original repository artifact using `rea-agents` (`rea analyze-ja
 
 In the old mockup, you only saw a photo stack with Approve or Reject buttons. Kindred changes the core mechanic:
 
-1. Profiles alternate candid photography with three prompt answers (`My simple Sunday ritual`, `An opinion I stand by at dinner`, `Green flags I notice right away`).
+1. Profiles alternate candid photography with three prompt answers (`My simple Sunday ritual`, `An opinion I stand by at dinner`, `Green flags I notice right away`), and you can toggle between **Story view** and the interactive **Swipe deck** (drag cards left to Pass, right to Like with a note, or up for a Rose).
 2. You cannot send a blind like to an empty card. Every Like or weekly Rose attaches to a specific photo or prompt item and encourages a short opening note.
 3. Weekly Roses prioritize Standouts and pin incoming notes to the top of the recipient's **Likes you** queue.
 4. Matching carries the exact prompt snippet and opening note straight into the chat header so nobody starts with "hey".
