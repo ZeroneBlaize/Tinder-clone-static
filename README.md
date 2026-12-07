@@ -68,7 +68,7 @@ npm run verify
 
 ## Contact
 
-Questions, feedback, or collaboration: [sahildeshpande1098+github@gmail.com](mailto:sahildeshpande1098+github@gmail.com).
+Questions, feedback, or collaboration: [sahildeshpande1098+kindred@gmail.com](mailto:sahildeshpande1098+kindred@gmail.com).
 
 ## License
 

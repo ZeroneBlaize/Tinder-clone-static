@@ -1,5 +1,5 @@
 {
-  "name": "kindred-hinge-clone",
+  "name": "kindred-app",
   "version": "2.1.0",
   "description": "Kindred - Intentional Hinge-style web and React Native dating app rebuilt from static Tinder HTML using REA analysis, OpenMotion video, and WLAH human copywriting.",
   "private": true,
