@@ -66,6 +66,10 @@ npm run verify
 
 `npm run verify` runs `server` + `client` + `mobile` TypeScript checks, `client` + `mobile` ESLint checks, the dependency license audit (`scripts/check-licenses.mjs`), Vitest API and guardrail tests, and production builds (`server/dist` + `client/dist`).
 
+## Contact
+
+Questions, feedback, or collaboration: [sahildeshpande1098+github@gmail.com](mailto:sahildeshpande1098+github@gmail.com).
+
 ## License
 
 MIT. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
