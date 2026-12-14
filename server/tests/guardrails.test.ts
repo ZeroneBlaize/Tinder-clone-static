@@ -36,6 +36,25 @@ describe('content & WLAH guardrails', () => {
     expect(grounded.score).toBeGreaterThanOrEqual(85);
     expect(grounded.flaggedWords).toHaveLength(0);
   });
+
+  it('catches Wikipedia WP:AISIGNS tells plus article/preposition slips with natural rewrites', () => {
+    const wpTell = analyzeWlahPrompt(
+      'My corner cafe serves as a hub on the the street, highlighting calm mornings after a hour walk.',
+      'My simple Sunday ritual',
+    );
+    expect(wpTell.suggestions.some((s) => s.includes('serves as'))).toBe(true);
+    expect(wpTell.suggestions.some((s) => s.includes('-ing'))).toBe(true);
+    expect(wpTell.suggestions.some((s) => s.includes('repeated articles'))).toBe(true);
+    expect(wpTell.suggestions.some((s) => s.includes("Use 'an' before vowel sounds"))).toBe(true);
+
+    const grammarOnly = analyzeWlahPrompt(
+      'I meet friends after a hour walk on the the corner bakery to discuss about sourdough.',
+      'My simple Sunday ritual',
+    );
+    expect(grammarOnly.exampleRewrite).toBe(
+      'I meet friends after an hour walk on the corner bakery to discuss sourdough.',
+    );
+  });
 });
 
 describe('upload magic-byte verification', () => {

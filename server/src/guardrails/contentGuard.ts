@@ -35,6 +35,28 @@ const WLAH_BANNED_WORDS: string[] = [
   'additionally',
   'synergy',
   'passionate',
+  'intricate',
+  'underscore',
+  'foster',
+  'multifaceted',
+  'paradigm',
+  'embark',
+  'elevate',
+  'harness',
+];
+
+const WP_COPULA_RE = /\b(?:serves|stands|acts|functions)\s+as\s+(a|an|the)\b/gi;
+const WP_NEGATIVE_PARALLEL_RE = /\bnot\s+only\b.{1,60}\bbut\s+also\b|\bit(?:'s|\s+is)\s+not\s+(?:just|merely)\b/i;
+const WP_TRAILING_ING_RE = /,\s*(?:highlighting|showcasing|underscoring|reflecting|ensuring|fostering)\s+[a-z]/i;
+const REPEATED_ARTICLE_PREP_RE = /\b(the|a|an|to|in|on|for|of|with)\s+\1\b/gi;
+const GRAMMAR_PREPOSITION_RULES: Array<{ pattern: RegExp; repl: string; hint: string }> = [
+  { pattern: /\bdiscuss\s+about\b/gi, repl: 'discuss', hint: "Use 'discuss' instead of 'discuss about'." },
+  { pattern: /\bemphasi[sz]e\s+on\b/gi, repl: 'emphasize', hint: "Use 'emphasize' instead of 'emphasize on'." },
+  { pattern: /\bcope\s+up\s+with\b/gi, repl: 'cope with', hint: "Use 'cope with' instead of 'cope up with'." },
+  { pattern: /\bin\s+a\s+daily\s+basis\b/gi, repl: 'on a daily basis', hint: "Use 'on a daily basis'." },
+  { pattern: /\bdepends\s+of\b/gi, repl: 'depends on', hint: "Use 'depends on' instead of 'depends of'." },
+  { pattern: /\ba\s+(hour|hours|honest|honor|honour|heir|mba|sql|api|llm)\b/gi, repl: 'an $1', hint: "Use 'an' before vowel sounds (like 'an hour' or 'an MBA')." },
+  { pattern: /\ban\s+(university|unique|user|users|useful|unit|one-time)\b/gi, repl: 'a $1', hint: "Use 'a' before consonant sounds (like 'a user' or 'a university')." },
 ];
 
 const DATING_CLICHES: string[] = [
@@ -105,6 +127,24 @@ export function analyzeWlahPrompt(answer: string, question?: string): WlahPrompt
   );
   const flaggedCliches = DATING_CLICHES.filter((phrase) => lower.includes(phrase));
   const hasEmDash = normalized.includes('\u2014');
+  const hasCopulaAvoidance = new RegExp(WP_COPULA_RE.source, 'i').test(normalized);
+  const hasNegParallel = WP_NEGATIVE_PARALLEL_RE.test(normalized);
+  const hasTrailingIng = WP_TRAILING_ING_RE.test(normalized);
+  const hasRepeatedArtPrep = new RegExp(REPEATED_ARTICLE_PREP_RE.source, 'i').test(normalized);
+
+  const grammarHints: string[] = [];
+  let cleanedCopy = normalized.replace(REPEATED_ARTICLE_PREP_RE, '$1');
+  if (hasRepeatedArtPrep) {
+    grammarHints.push('Trim repeated articles or prepositions (like "the the" or "to to").');
+  }
+  for (const rule of GRAMMAR_PREPOSITION_RULES) {
+    if (new RegExp(rule.pattern.source, 'i').test(cleanedCopy)) {
+      grammarHints.push(rule.hint);
+      cleanedCopy = cleanedCopy.replace(rule.pattern, rule.repl);
+    }
+  }
+  cleanedCopy = cleanedCopy.replace(WP_COPULA_RE, 'is $1');
+
   const wordCount = normalized ? normalized.split(/\s+/).length : 0;
   const hasSpecificSignal =
     /\d/.test(normalized) ||
@@ -116,6 +156,10 @@ export function analyzeWlahPrompt(answer: string, question?: string): WlahPrompt
   score -= flaggedWords.length * 18;
   score -= flaggedCliches.length * 22;
   if (hasEmDash) score -= 8;
+  if (hasCopulaAvoidance) score -= 10;
+  if (hasNegParallel) score -= 10;
+  if (hasTrailingIng) score -= 10;
+  score -= grammarHints.length * 7;
   if (wordCount < 6) score -= 18;
   if (wordCount > 45) score -= 8;
   if (hasSpecificSignal) score += 8;
@@ -132,6 +176,18 @@ export function analyzeWlahPrompt(answer: string, question?: string): WlahPrompt
     suggestions.push(
       `Replace tired dating phrases (${flaggedCliches.join(', ')}) with one concrete opinion or habit.`,
     );
+  }
+  if (hasCopulaAvoidance) {
+    suggestions.push('Replace "serves as" / "stands as" with plain "is" so it sounds conversational.');
+  }
+  if (hasNegParallel) {
+    suggestions.push('Skip "not just X, it is Y" antithesis phrasing and state what you actually mean directly.');
+  }
+  if (hasTrailingIng) {
+    suggestions.push('Cut trailing "-ing" summary phrases (like ", highlighting...") and keep the real detail.');
+  }
+  for (const hint of grammarHints) {
+    suggestions.push(hint);
   }
   if (hasEmDash) {
     suggestions.push('Split em-dash pauses into two crisp sentences with a period or comma.');
@@ -155,13 +211,17 @@ export function analyzeWlahPrompt(answer: string, question?: string): WlahPrompt
 
   const promptHint = (question ?? '').toLowerCase();
   let exampleRewrite =
-    'Buying sourdough at 8 a.m. before the rain starts, then eating the heel standing by the kitchen counter.';
-  if (promptHint.includes('opinion') || promptHint.includes('hill')) {
-    exampleRewrite =
-      'Voice notes over two minutes need chapter markers. Anything shorter gets a pass.';
-  } else if (promptHint.includes('together') || promptHint.includes('date')) {
-    exampleRewrite =
-      'Splitting two plates of momos near the old market, then walking home slow without checking our phones.';
+    grammarHints.length > 0 && flaggedWords.length === 0 && flaggedCliches.length === 0
+      ? cleanedCopy
+      : 'Buying sourdough at 8 a.m. before the rain starts, then eating the heel standing by the kitchen counter.';
+  if (grammarHints.length === 0 || flaggedWords.length > 0 || flaggedCliches.length > 0) {
+    if (promptHint.includes('opinion') || promptHint.includes('hill')) {
+      exampleRewrite =
+        'Voice notes over two minutes need chapter markers. Anything shorter gets a pass.';
+    } else if (promptHint.includes('together') || promptHint.includes('date')) {
+      exampleRewrite =
+        'Splitting two plates of momos near the old market, then walking home slow without checking our phones.';
+    }
   }
 
   return {
