@@ -66,6 +66,14 @@ npm run verify
 
 `npm run verify` runs `server` + `client` + `mobile` TypeScript checks, `client` + `mobile` ESLint checks, the dependency license audit (`scripts/check-licenses.mjs`), Vitest API and guardrail tests, and production builds (`server/dist` + `client/dist`).
 
+## Credits & Upstream Sources
+
+- **[OpenMotion (`nexu-io/openmotion`)](https://github.com/nexu-io/openmotion)** — motion studio used to author and render the hero launch film (`client/public/media/kindred-launch.mp4`).
+- **[Humanizer (`blader/humanizer`)](https://github.com/blader/humanizer)** by Siqi Chen (MIT) & **[Wikipedia `WP:AISIGNS`](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)** (CC BY-SA 4.0) — editorial AI-tell taxonomy paired with article/preposition rules in [`server/src/guardrails/contentGuard.ts`](server/src/guardrails/contentGuard.ts).
+- **Reverse Engineer Anything (`rea-agents`)** — static reconstruction workflow documented in [docs/rea-reconstruction.md](docs/rea-reconstruction.md).
+
+See [LICENSING.md](LICENSING.md) for asset provenance and dependency license checks.
+
 ## Contact
 
 Questions, feedback, or collaboration: [sahildeshpande1098+kindred@gmail.com](mailto:sahildeshpande1098+kindred@gmail.com).
