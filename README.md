@@ -76,7 +76,7 @@ See [LICENSING.md](LICENSING.md) for asset provenance and dependency license che
 
 ## Contact
 
-Questions, feedback, or collaboration: [sahildeshpande1098+kindred@gmail.com](mailto:sahildeshpande1098+kindred@gmail.com).
+Questions, feedback, or collaboration: [zeroneblaize+github@gmail.com](mailto:zeroneblaize+github@gmail.com).
 
 ## License
 
