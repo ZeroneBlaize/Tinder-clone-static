@@ -72,7 +72,7 @@ npm run verify
 - **[Humanizer (`blader/humanizer`)](https://github.com/blader/humanizer)** by Siqi Chen (MIT) & **[Wikipedia `WP:AISIGNS`](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)** (CC BY-SA 4.0) — editorial AI-tell taxonomy paired with article/preposition rules in [`server/src/guardrails/contentGuard.ts`](server/src/guardrails/contentGuard.ts).
 - **Reverse Engineer Anything (`rea-agents`)** — static reconstruction workflow documented in [docs/rea-reconstruction.md](docs/rea-reconstruction.md).
 
-See [LICENSING.md](LICENSING.md) for asset provenance and dependency license checks.
+See [LICENSING.md](LICENSING.md) for asset provenance and dependency license checks, [CREDITS.md](CREDITS.md) for full attributions, and [SECURITY.md](SECURITY.md) for security boundaries.
 
 ## Contact
 
